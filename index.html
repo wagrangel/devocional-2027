@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Devocional 2027</title>
+<meta name="claude:search" content="Aplicativo de devocional diário para 2027, com um versículo de referência, uma reflexão curta e uma oração para cada dia do ano. A pessoa marca o dia como lido, acompanha a sequência de dias, escreve anotações e compartilha o devocional no WhatsApp. Visual de manhã cedo, com faixa azul profunda e detalhes dourados, parecido com um app de leitura bíblica.">
+<meta name="theme-color" content="#17305a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Devocional">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="barra">
+    <button id="btnCal" class="icone" aria-label="Abrir calendário">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="selo"><span id="seq">0</span> dias seguidos · <span id="total">0</span>/365</div>
+    <button id="btnCfg" class="icone" aria-label="Lembrete diário">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="dia">
+    <button id="ant" class="seta" aria-label="Dia anterior">‹</button>
+    <div class="data">
+      <div id="semana" class="semana"></div>
+      <h1 id="dataTxt"></h1>
+    </div>
+    <button id="prox" class="seta" aria-label="Próximo dia">›</button>
+  </div>
+  <div class="progresso" aria-hidden="true"><div id="barra"></div></div>
+  <svg class="sol" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q200 0 400 60Z" fill="var(--bg)"/></svg>
+</header>
+
+<main id="conteudo">
+  <article id="devo">
+    <p class="ref" id="ref"></p>
+    <h2 id="titulo"></h2>
+    <p class="nvi">Leia o texto na sua Bíblia NVI antes da reflexão.</p>
+    <div id="reflexao" class="reflexao"></div>
+    <div class="oracao">
+      <div class="rot">Oração</div>
+      <p id="oracao"></p>
+    </div>
+  </article>
+
+  <div id="vazio" class="vazio" hidden>
+    <h2>Em breve</h2>
+    <p>O devocional deste dia ainda não foi adicionado.</p>
+  </div>
+
+  <div class="acoes">
+    <button id="btnLido" class="lido">Marcar como lido</button>
+    <a id="btnZap" class="zap" href="#" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+  </div>
+
+  <section class="notas">
+    <label for="nota">Minhas anotações</label>
+    <textarea id="nota" rows="5" placeholder="O que Deus falou com você hoje?"></textarea>
+    <div id="salvo" class="salvo" aria-live="polite"></div>
+  </section>
+
+  <button id="btnHoje" class="hoje" hidden>Voltar para hoje</button>
+</main>
+
+<dialog id="dlgCal">
+  <div class="dlg-topo">
+    <button id="mAnt" class="seta peq" aria-label="Mês anterior">‹</button>
+    <h3 id="mesTxt"></h3>
+    <button id="mProx" class="seta peq" aria-label="Próximo mês">›</button>
+  </div>
+  <div class="sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+  <div id="grade" class="grade"></div>
+  <p class="legenda"><i class="pt lidoPt"></i> lido <i class="pt atualPt"></i> aberto</p>
+  <button class="fechar" data-fecha>Fechar</button>
+</dialog>
+
+<dialog id="dlgCfg">
+  <h3>Lembrete diário</h3>
+  <p>Escolha o horário. O app gera um evento diário para 2027 que você adiciona à agenda do celular, e a agenda avisa todos os dias.</p>
+  <label for="hora">Horário</label>
+  <input id="hora" type="time" value="07:00">
+  <button id="btnIcs" class="lido">Adicionar à agenda</button>
+  <p class="dica">No iPhone, abra o app pelo Safari para adicionar. No Android, escolha Google Agenda quando perguntar.</p>
+  <button class="fechar" data-fecha>Fechar</button>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
