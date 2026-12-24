@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Devocional Teen 2027</title>
+<meta name="claude:search" content="Protótipo de app de devocional diário para pré-adolescentes, com reflexão curta, pergunta para pensar, desafio do dia e oração. Tem trilha do ano com medalhas, sequência de dias, mural da turma com reações, disputa amistosa entre times e quiz semanal. Visual colorido em azul vivo, verde-limão e amarelo, parecido com um app de jogo de leitura.">
+<meta name="theme-color" content="#2f45ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Devocional Teen">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--az:#2f45ff;--az2:#1e2fd6;--lima:#c8ff3d;--sol:#ffb21f;--rosa:#ff5d8f;
+--bg:light-dark(#f2f4ff,#0d1030);--card:light-dark(#ffffff,#1a1f4d);--ink:light-dark(#141838,#eef0ff);--suave:light-dark(#5a608a,#a7acd6);--linha:light-dark(#e1e4f7,#2b3170)}
+:root{--lima2:var(--lima2);--tint:var(--tint);--limaInk:#1a2a00}
+:root[data-tema=sol]{--az:#ff5a36;--az2:#d9401f;--lima:#ffd23f;--lima2:#d6a800;--sol:#ff8fb1;--rosa:#7b5cff;--tint:light-dark(#ffe6df,#4a2219);--bg:light-dark(#fff4ef,#1c0f0b);--card:light-dark(#ffffff,#2e1a14);--linha:light-dark(#f6ddd3,#4a2c22)}
+:root[data-tema=mar]{--az:#0a9396;--az2:#04777a;--lima:#9bf6ff;--lima2:#4cc9d6;--sol:#ffb703;--rosa:#fb6f92;--tint:light-dark(#dff5f5,#103c3e);--bg:light-dark(#eefafa,#071a1b);--card:light-dark(#ffffff,#0f2b2c);--linha:light-dark(#cfeceb,#1d4446)}
+:root[data-tema=galaxia]{--az:#5b2ee6;--az2:#4319c2;--lima:#ff7ad9;--lima2:#d9409f;--limaInk:#3a0030;--sol:#ffd166;--rosa:#3ddbd9;--tint:light-dark(#ece6ff,#2a1d5c);--bg:light-dark(#f4f1ff,#0e0a24);--card:light-dark(#ffffff,#1c1540);--linha:light-dark(#e2dbfb,#33296b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.wrap{max-width:640px;margin:auto;padding:0 16px}
+.card{background:var(--card);border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 2px 0 var(--linha)}
+.rot{font:800 13px/1 Nunito,sans-serif;letter-spacing:.02em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.btn{min-height:50px;border:0;border-radius:16px;padding:10px 18px;font-weight:800;font-size:16px}
+.amostra{font-size:12px;color:var(--suave);margin:4px 2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- ================= ENTRADA (cadastro / login) ================= -->
+<style>
+#vEntrar{position:fixed;inset:0;z-index:20;background:var(--az);color:#fff;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 24px) 0 40px}
+#vEntrar .marca{text-align:center;margin-bottom:18px}
+#vEntrar .marca div{font-size:58px;line-height:1}
+#vEntrar .marca h1{font-size:clamp(32px,9vw,44px);margin-top:6px}
+#vEntrar .marca p{margin:4px 0 0;opacity:.85}
+.painel{background:var(--card);color:var(--ink);border-radius:26px;padding:18px}
+.abas{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:16px;padding:5px;margin-bottom:14px}
+.abas button{min-height:46px;border:0;border-radius:12px;background:none;font-weight:800;color:var(--suave)}
+.abas button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.painel label{display:block;font-weight:800;font-size:14px;margin-top:12px}
+.painel .campo{margin-top:6px}
+.regras{background:var(--bg);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:14px}
+.regras ul{margin:6px 0 0;padding-left:20px}
+.aceite{display:flex!important;gap:10px;align-items:flex-start;font-weight:700!important;font-size:14px!important}
+.aceite input{width:22px;height:22px;flex:none;accent-color:var(--az);margin-top:1px}
+.entrar{width:100%;margin-top:16px;background:var(--lima);color:var(--limaInk);box-shadow:0 4px 0 var(--lima2);font-size:18px;min-height:56px}
+.link{border:0;background:none;color:var(--az);font-weight:800;min-height:44px;width:100%;margin-top:6px}
+.erro{color:#d6204f;font-weight:800;font-size:14px;margin-top:10px}
+.olho{position:relative}.olho button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;min-height:44px;min-width:44px;font-size:18px}
+</style>
+<section id="vEntrar">
+  <div class="wrap">
+    <div class="marca"><div>🔥📖</div><h1>Devocional Teen</h1><p>Um passo com Deus todo dia, junto com a sua turma.</p></div>
+    <div class="painel">
+      <div class="abas"><button id="abaCriar" class="on">Criar conta</button><button id="abaEntrar">Entrar</button></div>
+
+      <form id="fCriar" novalidate>
+        <label for="cNome">Nome completo</label>
+        <input class="campo" id="cNome" autocomplete="name" placeholder="Ex.: Maria Clara Souza">
+        <label for="cEmail">E-mail</label>
+        <input class="campo" id="cEmail" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">
+        <label for="cUser">Nome teen (como a turma vai te ver)</label>
+        <input class="campo" id="cUser" maxlength="20" autocomplete="nickname" placeholder="Ex.: mariaclara.luz">
+        <label for="cSenha">Senha</label>
+        <div class="olho"><input class="campo" id="cSenha" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres"><button type="button" data-olho="cSenha" aria-label="Mostrar senha">👁️</button></div>
+        <label for="cCodigo">Código da turma</label>
+        <input class="campo" id="cCodigo" autocomplete="off" placeholder="Peça ao líder do ministério" style="text-transform:uppercase">
+        <div class="regras">
+          <b>📜 Regras da turma</b>
+          <ul>
+            <li>Respeito sempre: nada de zoação, apelido maldoso ou fofoca.</li>
+            <li>Encorajar e orar uns pelos outros.</li>
+            <li>Não compartilhar endereço, telefone ou dados pessoais.</li>
+            <li>Viu algo errado? Avise o líder ou seus pais.</li>
+            <li>O líder lê e aprova as mensagens do mural.</li>
+          </ul>
+        </div>
+        <label class="aceite"><input type="checkbox" id="cAceite"> Li e aceito as regras da turma</label>
+        <div class="erro" id="cErro" aria-live="polite"></div>
+        <button class="btn entrar" type="submit">Criar minha conta 🚀</button>
+      </form>
+
+      <form id="fEntrar" novalidate hidden>
+        <label for="eUser">E-mail ou nome teen</label>
+        <input class="campo" id="eUser" autocomplete="username">
+        <label for="eSenha">Senha</label>
+        <div class="olho"><input class="campo" id="eSenha" type="password" autocomplete="current-password"><button type="button" data-olho="eSenha" aria-label="Mostrar senha">👁️</button></div>
+        <div class="erro" id="eErro" aria-live="polite"></div>
+        <button class="btn entrar" type="submit">Entrar</button>
+        <button class="link" type="button" id="btnEsqueci">Esqueci a senha</button>
+        <div id="esqueciBox" hidden>
+          <label for="rEmail">Seu e-mail de cadastro</label>
+          <input class="campo" id="rEmail" type="email" autocomplete="email">
+          <button class="btn" type="button" id="btnRecuperar" style="width:100%;margin-top:10px;background:var(--az);color:#fff">Enviar link de nova senha</button>
+          <div class="amostra" id="rMsg" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+    <p class="amostra" style="color:rgba(255,255,255,.8);text-align:center;margin-top:14px">Protótipo: o cadastro fica só neste celular e a senha não é guardada.</p>
+  </div>
+</section>
+
+<style>
+.topo{background:var(--az);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 0 54px;position:relative;overflow:hidden}
+.topo::after{content:"";position:absolute;inset:auto -10% -40px;height:80px;background:var(--bg);border-radius:50% 50% 0 0}
+.bolha{position:absolute;border-radius:50%;opacity:.18}
+.b1{width:180px;height:180px;background:var(--lima);right:-50px;top:-60px}
+.b2{width:90px;height:90px;background:var(--sol);left:-30px;bottom:10px}
+.linha1{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:99px;padding:6px 12px;font-weight:800;font-size:15px}
+.chip.fogo{background:var(--sol);color:#3a2300}
+.ola{display:flex;align-items:center;gap:10px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--lima);display:grid;place-items:center;font-size:24px;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.dias{display:flex;align-items:center;justify-content:space-between;margin-top:18px;position:relative;z-index:1}
+.dias h1{font-size:clamp(34px,9vw,46px)}
+.dias small{display:block;color:var(--lima);font:800 15px Nunito,sans-serif}
+.seta{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px;font-weight:800}
+.seta:disabled{opacity:.25}
+</style>
+<header class="topo">
+  <span class="bolha b1"></span><span class="bolha b2"></span>
+  <div class="wrap">
+    <div class="linha1">
+      <div class="ola"><div class="avatar" id="avTopo">🦁</div><div><div style="font-size:13px;opacity:.8">Nível <span id="nivelNum">1</span> · <span id="nivelNome">Semente</span></div><b id="nomeTopo">Você</b></div></div>
+      <div style="display:flex;gap:6px"><span class="chip fogo">🔥 <span id="seq">0</span></span><span class="chip">⭐ <span id="xp">0</span></span></div>
+    </div>
+    <div class="dias">
+      <button class="seta" id="ant" aria-label="Dia anterior">‹</button>
+      <div style="text-align:center"><small id="semana"></small><h1 id="dataTxt"></h1></div>
+      <button class="seta" id="prox" aria-label="Próximo dia">›</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HOJE ================= -->
+<style>
+.ref{display:inline-block;background:var(--lima);color:var(--limaInk);font-weight:800;font-size:14px;border-radius:99px;padding:4px 12px}
+#titulo{font-size:clamp(30px,8vw,40px);margin:10px 0 8px}
+.ouvir{border:0;background:none;color:var(--az);font-weight:800;padding:6px 0;min-height:44px}
+:root[data-theme=dark] .ouvir{color:var(--lima)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ouvir{color:var(--lima)}}
+.pensa{background:linear-gradient(135deg,#ffe9b0,#ffd166);color:#3a2600}
+.pensa textarea{width:100%;border:0;border-radius:14px;padding:12px;margin-top:10px;background:rgba(255,255,255,.7);color:#2a1d00;font-size:16px;resize:vertical}
+.pensa .peq{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px;font-weight:700}
+.desafio{background:var(--az);color:#fff}
+.check{display:flex;align-items:center;gap:12px;margin-top:12px;background:rgba(255,255,255,.14);border-radius:16px;padding:12px;font-weight:800;cursor:pointer;min-height:52px}
+.check input{width:24px;height:24px;accent-color:var(--lima)}
+.oracao{border-left:6px solid var(--rosa)}
+.oracao p{margin:0;font-style:italic}
+.fim{width:100%;background:var(--lima);color:var(--limaInk);font-size:19px;min-height:60px;border-radius:20px;box-shadow:0 5px 0 var(--lima2);margin:8px 0 6px}
+.fim:active{transform:translateY(3px);box-shadow:0 2px 0 var(--lima2)}
+.fim.feito{background:var(--card);color:var(--suave);box-shadow:none;border:2px dashed var(--linha)}
+.vazio{text-align:center;padding:40px 10px;color:var(--suave)}
+.vazio div{font-size:60px}
+</style>
+<main class="wrap" id="vHoje">
+  <div id="devo">
+    <div class="card">
+      <span class="ref" id="ref"></span>
+      <h2 id="titulo"></h2>
+      <div class="amostra" style="margin:0 0 8px">Leia o versículo na sua Bíblia antes 👆</div>
+      <p id="reflexao" style="margin:0"></p>
+      <button class="ouvir" id="btnOuvir">🔊 Ouvir o devocional</button>
+    </div>
+    <div class="card pensa">
+      <div class="rot">💭 PENSA AÍ</div>
+      <b id="pergunta"></b>
+      <textarea id="resposta" rows="3" placeholder="Escreva sua resposta…"></textarea>
+      <label class="peq"><input type="checkbox" id="pubMural"> Mandar para o mural da turma (o líder aprova antes)</label>
+    </div>
+    <div class="card desafio">
+      <div class="rot">⚡ DESAFIO DO DIA</div>
+      <b id="desafio" style="font-size:18px"></b>
+      <label class="check"><input type="checkbox" id="chkDesafio"> Cumpri o desafio! <span style="margin-left:auto;opacity:.8">+5 ⭐</span></label>
+    </div>
+    <div class="card oracao">
+      <div class="rot">🙏 ORAÇÃO</div>
+      <p id="oracao"></p>
+    </div>
+    <button class="btn fim" id="btnFim">Terminei! 🔥 +10 ⭐</button>
+  </div>
+  <div class="vazio" id="vazio" hidden><div>🌱</div><h2>Em breve!</h2><p>Os devocionais de fevereiro chegam em breve.</p></div>
+</main>
+
+<!-- ================= TRILHA ================= -->
+<style>
+.trilha{position:relative;padding:10px 0 20px}
+.passo{display:flex;align-items:center;gap:14px;margin:6px 0}
+.passo:nth-child(4n+2){padding-left:22%}.passo:nth-child(4n+3){padding-left:44%}.passo:nth-child(4n+4){padding-left:22%}
+.bola{width:56px;height:56px;flex:none;border-radius:50%;border:0;display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;background:var(--card);color:var(--suave);box-shadow:0 4px 0 var(--linha)}
+.bola.ok{background:var(--lima);color:var(--limaInk);box-shadow:0 4px 0 var(--lima2)}
+.bola.atual{background:var(--az);color:#fff;box-shadow:0 4px 0 var(--az2);animation:pulsa 1.6s infinite}
+@keyframes pulsa{50%{transform:scale(1.08)}}
+.passo span{font-size:14px;color:var(--suave);font-weight:700}
+.medalhas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center}
+.med{background:var(--card);border-radius:18px;padding:12px 4px;font-size:12px;font-weight:800;color:var(--suave)}
+.med div{font-size:34px;filter:grayscale(1);opacity:.35}
+.med.ganhou{color:var(--ink)}.med.ganhou div{filter:none;opacity:1}
+</style>
+<main class="wrap" id="vTrilha" hidden>
+  <h2 style="font-size:30px;margin:6px 0 2px">Trilha de janeiro</h2>
+  <p style="margin:0;color:var(--suave)">Cada devocional terminado é um passo. Termine o mês para ganhar a medalha!</p>
+  <div class="card"><div class="rot">🏅 MEDALHAS</div><div class="medalhas" id="medalhas"></div></div>
+  <div class="trilha" id="trilha"></div>
+</main>
+
+<!-- ================= TURMA ================= -->
+<style>
+.times{display:grid;gap:10px}
+.time{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;font-weight:800}
+.barra{height:16px;border-radius:99px;background:var(--linha);overflow:hidden}
+.barra i{display:block;height:100%;border-radius:99px;transition:width .6s}
+.meta{background:linear-gradient(135deg,var(--rosa),#ff8a5c);color:#fff}
+.meta .barra{background:rgba(255,255,255,.3)}
+.post{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px}
+.post .avatar{background:var(--tint)}
+.post p{margin:2px 0 8px}
+.post .q{font-size:13px;color:var(--suave);font-weight:700}
+.reacoes{display:flex;flex-wrap:wrap;gap:6px}
+.reacoes button{border:1px solid var(--linha);background:var(--bg);border-radius:99px;padding:4px 10px;min-height:36px;font-size:14px;font-weight:800}
+.reacoes button.on{background:var(--az);color:#fff;border-color:var(--az)}
+.pend{display:inline-block;background:var(--sol);color:#3a2300;font-size:12px;font-weight:800;border-radius:99px;padding:2px 8px;margin-left:6px}
+.quizbox .op{display:block;width:100%;text-align:left;border:2px solid var(--linha);background:var(--bg);border-radius:14px;padding:12px;margin:8px 0;font-weight:700;min-height:48px}
+.op.certa{border-color:#3ac46b;background:#dff8e7;color:#0e4a24}.op.errada{border-color:var(--rosa);background:#ffe3ec;color:#6b0d2c}
+.podio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;text-align:center;font-weight:800;font-size:14px;margin-top:12px}
+.podio div div{border-radius:12px 12px 0 0;color:var(--limaInk);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif}
+</style>
+<main class="wrap" id="vTurma" hidden>
+  <h2 style="font-size:30px;margin:6px 0 2px">Turma Teen 🙌</h2>
+  <p class="amostra">Protótipo: os amigos, as mensagens e os pontos dos times abaixo são de exemplo.</p>
+
+  <div class="card">
+    <div class="rot">🏆 DISPUTA DA SEMANA · dias lidos</div>
+    <div class="times" id="times"></div>
+  </div>
+
+  <div class="card meta">
+    <div class="rot">🍕 DESAFIO DA TURMA</div>
+    <b>Se a turma somar 100 dias lidos em janeiro, tem pizza depois do culto!</b>
+    <div class="barra" style="margin-top:12px"><i id="metaBar" style="background:#fff"></i></div>
+    <div style="margin-top:6px;font-weight:800"><span id="metaNum">0</span> / 100</div>
+  </div>
+
+  <div class="card quizbox" id="quiz"></div>
+
+  <div class="card">
+    <div class="rot">💬 MURAL · pergunta de hoje</div>
+    <div id="mural"></div>
+  </div>
+</main>
+
+<!-- ================= EU ================= -->
+<style>
+.avs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.avs button{aspect-ratio:1;border-radius:16px;border:2px solid var(--linha);background:var(--bg);font-size:26px}
+.avs button.on{border-color:var(--az);background:var(--tint)}
+.campo{width:100%;min-height:50px;border:2px solid var(--linha);border-radius:14px;background:var(--bg);padding:10px 12px;font-size:16px;margin-top:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.seg button{min-height:50px;border-radius:14px;border:2px solid var(--linha);background:var(--bg);font-weight:800}
+.seg button.on{border-color:var(--az);background:var(--az);color:#fff}
+.temas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.temas button{border:2px solid var(--linha);background:var(--bg);border-radius:18px;padding:10px;text-align:left;font-weight:800;min-height:64px;display:flex;align-items:center;gap:10px}
+.temas button.on{border-color:var(--az)}
+.temas i{display:flex;width:40px;height:40px;border-radius:12px;overflow:hidden;flex:none}
+.temas i b{flex:1}
+.fotoBtn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:10px;background:var(--az);color:#fff;cursor:pointer}
+.nivel{height:14px;border-radius:99px;background:var(--linha);overflow:hidden;margin-top:10px}
+.nivel i{display:block;height:100%;background:var(--sol)}
+</style>
+<main class="wrap" id="vEu" hidden>
+  <div class="card" style="text-align:center">
+    <div class="avatar" id="avGrande" style="width:84px;height:84px;font-size:46px;margin:auto"></div>
+    <h2 id="nomeEu" style="font-size:28px;margin-top:8px"></h2>
+    <div style="color:var(--suave);font-weight:700">Nível <span id="nivelNum2"></span> · <span id="nivelNome2"></span> · <span id="xp2"></span> ⭐</div>
+    <div class="nivel"><i id="nivelBar"></i></div>
+    <div class="amostra" id="faltam"></div>
+  </div>
+  <div class="card">
+    <div class="rot">🎨 TEMA</div>
+    <div class="temas" id="temas"></div>
+  </div>
+  <div class="card">
+    <div class="rot">😀 FOTO OU AVATAR</div>
+    <div class="seg" id="segPerfil"><button data-m="avatar">😀 Avatar</button><button data-m="foto">📷 Foto</button></div>
+    <div id="boxAvatar"><div class="avs" id="avs"></div></div>
+    <div id="boxFoto" hidden>
+      <label class="btn fotoBtn" for="inFoto">Escolher foto</label>
+      <input type="file" id="inFoto" accept="image/*" hidden>
+      <p class="amostra">Sua foto fica só neste celular. Para a turma, aparece o seu avatar.</p>
+    </div>
+    <div class="rot" style="margin-top:16px"><label for="nome">✏️ NOME TEEN</label></div>
+    <input class="campo" id="nome" maxlength="20" placeholder="Como a turma te chama">
+    <div class="rot" style="margin-top:16px">🏆 SEU TIME</div>
+    <div class="seg" id="segTime"><button data-t="leao">🦁 Leões</button><button data-t="aguia">🦅 Águias</button></div>
+  </div>
+  <div class="card">
+    <div class="rot">⏰ LEMBRETE</div>
+    <input type="time" class="campo" id="hora" value="19:00" aria-label="Horário do lembrete">
+    <button class="btn" id="btnIcs" style="width:100%;margin-top:10px;background:var(--az);color:#fff">Adicionar à agenda do celular</button>
+  </div>
+  <div class="card">
+    <div class="rot">👨‍👩‍👧 PARA OS PAIS</div>
+    <p style="margin:0;font-size:15px;color:var(--suave)">Não tem mensagem privada e as fotos não são enviadas para ninguém. Leituras, respostas e anotações ficam salvas só neste celular. No mural da turma, cada mensagem passa antes pela aprovação do líder do ministério.</p>
+  </div>
+  <div class="card">
+    <div class="rot">👤 MINHA CONTA</div>
+    <div style="font-size:15px;color:var(--suave)" id="contaInfo"></div>
+    <button class="btn" id="btnSair" style="width:100%;margin-top:12px;background:var(--bg)">Sair da conta</button>
+  </div>
+</main>
+
+<!-- ================= MENU ================= -->
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--linha);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:5}
+nav button{border:0;background:none;display:grid;justify-items:center;gap:0;font-size:12px;font-weight:800;color:var(--suave);min-height:56px;border-radius:14px}
+nav button b{font-size:24px;line-height:1.2}
+nav button.on{color:var(--az);background:var(--tint)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav button.on{color:var(--lima)}}
+:root[data-theme=dark] nav button.on{color:var(--lima)}
+.confete{position:fixed;top:-20px;font-size:24px;z-index:9;pointer-events:none;animation:cai 1.8s ease-in forwards}
+@keyframes cai{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:800;z-index:9;max-width:90vw;text-align:center}
+</style>
+<nav>
+  <button data-v="vHoje" class="on"><b>📖</b>Hoje</button>
+  <button data-v="vTrilha"><b>🗺️</b>Trilha</button>
+  <button data-v="vTurma"><b>🙌</b>Turma</button>
+  <button data-v="vEu"><b>😀</b>Eu</button>
+</nav>
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
